@@ -1,24 +1,33 @@
 import logo from './logo.svg';
 import './App.css';
 
+import Dashpoard from './components/dashpoard';
+import Fur from './components/dashpoard/fur';
+import Cart from './components/dashpoard/cart';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Header from './components/dashpoard/header';
+import Footer from './components/dashpoard/footer';
+import Check from './components/dashpoard/check';
+import Thank from './components/dashpoard/thank';
+
+
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+
+  <BrowserRouter>
+      <Header />
+      <Routes>
+
+        <Route path="/" element={<Dashpoard />}/>
+        <Route path="/shop" element={<Fur />}/>
+        <Route path="/cart" element={<Cart />}/>
+        <Route path="/check" element={<Check />}/>
+        <Route path="/thank" element={<Thank />}/>
+      </Routes>
+      <Footer />
+    </BrowserRouter>
+    </>
   );
 }
 
